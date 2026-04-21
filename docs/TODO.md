@@ -14,13 +14,13 @@ For every item:
    - [x] Enable TypeScript strict mode
 
 2. CI pipeline
-   - [ ] Initialize GitHub repository and push
-   - [ ] Add CI workflow for Node.js v24
-   - [ ] Enable dependency caching
-   - [ ] Install dependencies
-   - [ ] Run lint checks
-   - [ ] Run type checks
-   - [ ] Build the project
+   - [x] Initialize GitHub repository and push
+   - [x] Add CI workflow for Node.js v24
+   - [x] Enable dependency caching
+   - [x] Install dependencies
+   - [x] Run lint checks
+   - [x] Run type checks
+   - [x] Build the project
 
 3. Initialize unit tests (Jest + React Testing Library)
    - [ ] Add Jest and React Testing Library dependencies

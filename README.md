@@ -20,6 +20,12 @@ npm run dev
 npm run build
 ```
 
+## Continuous Integration
+
+GitHub Actions runs the project CI on pushes to `main` and on pull requests.
+The workflow uses Node.js 24, restores the npm cache, installs dependencies
+with `npm ci`, then runs linting, type checks, and the production build.
+
 ## Deploy
 
 The app is intended to deploy to Netlify. CI/CD and deployment automation are
