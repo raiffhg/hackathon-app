@@ -35,5 +35,45 @@ build.
 
 ## Deploy
 
-The app is intended to deploy to Netlify. CI/CD and deployment automation are
-tracked in `docs/TODO.md`.
+The app deploys to Netlify through the CLI only. Do not connect the GitHub
+repository in the Netlify UI.
+
+### CI/CD
+
+GitHub Actions deploys:
+
+- pull requests to a Netlify preview deploy
+- pushes to `main` to the production site
+
+The workflow expects:
+
+- GitHub secret: `NETLIFY_AUTH_TOKEN`
+- GitHub repository variable: `NETLIFY_SITE_ID`
+
+### Local Auth And Manual Deploys
+
+Authenticate the CLI once on your machine:
+
+```bash
+npx netlify login
+```
+
+Link the local repo to the existing Netlify site:
+
+```bash
+npx netlify link --id "$NETLIFY_SITE_ID"
+```
+
+Build and create a preview deploy manually:
+
+```bash
+npm run build
+npx netlify deploy --dir=dist
+```
+
+Build and deploy to production manually:
+
+```bash
+npm run build
+npx netlify deploy --dir=dist --prod
+```

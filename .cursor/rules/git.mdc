@@ -1,0 +1,50 @@
+---
+alwaysApply: true
+---
+
+# Git Workflow Rules
+
+## Commit Message Format
+
+All commit messages MUST follow this structure:
+```
+<type> <description>
+```
+
+### Types
+- `[FEAT]` - New feature
+- `[FIX]` - Bug fix
+- `[DOCS]` - Documentation only
+- `[STYLE]` - Formatting, missing semicolons, etc.
+- `[REFACTOR]` - Code change that neither fixes a bug nor adds a feature
+- `[TEST]` - Adding or updating tests
+- `[CHORE]` - Maintenance tasks, dependencies, config
+
+### Description Rules
+- Maximum 50 characters
+- Start with uppercase
+- No period at the end
+- Use imperative mood ("add" not "added" or "adds")
+- Be specific but concise
+
+### Examples
+✅ GOOD:
+- `[FEAT] Add user authentication`
+- `[FIX] Resolve memory leak in parser`
+- `[DOCS] Update installation guide`
+
+❌ BAD:
+- `[FEAT] Added a new feature for user authentication with JWT tokens` (too long)
+- `Fixed stuff` (no type, vague)
+- `refactor: Refactored the code` (format not followed, not imperative)
+
+## Branch naming
+
+Use `feature/`, `fix/`, or `refactor/` prefixes
+
+## Commit Practices
+
+1. Commit frequently - Small, logical chunks
+2. One concern per commit - Don't mix unrelated changes
+3. Test before committing - Ensure code works
+4. No WIP commits - Use stash instead

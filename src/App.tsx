@@ -5,7 +5,7 @@ function HomePage() {
     <main className="page-shell">
       <div className="hero-card">
         <p className="eyebrow">AI Coding Hackathon</p>
-        <h1>Hello World</h1>
+        <h1>AI Hackathon</h1>
         <p className="description">
           The project discovery app is scaffolded and ready for the next feature
           increments.
