@@ -20,11 +20,18 @@ npm run dev
 npm run build
 ```
 
+## Test
+
+```bash
+npm run test
+```
+
 ## Continuous Integration
 
 GitHub Actions runs the project CI on pushes to `main` and on pull requests.
 The workflow uses Node.js 24, restores the npm cache, installs dependencies
-with `npm ci`, then runs linting, type checks, and the production build.
+with `npm ci`, then runs linting, unit tests, type checks, and the production
+build.
 
 ## Deploy
 
