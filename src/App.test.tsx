@@ -3,15 +3,13 @@ import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 
 describe('App', () => {
-  it('renders the Hello World homepage', () => {
+  it('renders the AI Hackathon homepage', () => {
     render(
       <MemoryRouter>
         <App />
       </MemoryRouter>,
     )
 
-    expect(
-      screen.getByRole('heading', { name: /hello world/i }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /ai hackathon/i })).toBeInTheDocument()
   })
 })
