@@ -35,3 +35,35 @@ jobs:
 
       - name: Build the project
         run: npm run build
+
+      - name: Deploy Netlify preview
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "Skipping preview deploy because NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID is not configured."
+            exit 0
+          fi
+
+          npx netlify deploy \
+            --dir=dist \
+            --alias "pr-${{ github.event.pull_request.number }}" \
+            --message "PR #${{ github.event.pull_request.number }} @ ${GITHUB_SHA}"
+
+      - name: Deploy Netlify production
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "Skipping production deploy because NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID is not configured."
+            exit 0
+          fi
+
+          npx netlify deploy \
+            --dir=dist \
+            --prod \
+            --message "main @ ${GITHUB_SHA}"
