@@ -35,5 +35,50 @@ build.
 
 ## Deploy
 
-The app is intended to deploy to Netlify. CI/CD and deployment automation are
-tracked in `docs/TODO.md`.
+Netlify deploys are CLI-driven only. Do not connect the repository in the
+Netlify UI.
+
+### One-time setup
+
+Link the local repository to the existing Netlify site:
+
+```bash
+npm install
+npx netlify login
+npx netlify link --id a50d89ff-333c-4172-b274-9dba5f5a98b8
+```
+
+Configure the GitHub repository after re-authenticating the GitHub CLI:
+
+```bash
+gh auth login -h github.com
+gh variable set NETLIFY_SITE_ID --body "a50d89ff-333c-4172-b274-9dba5f5a98b8"
+gh secret set NETLIFY_AUTH_TOKEN
+```
+
+`NETLIFY_AUTH_TOKEN` should be a personal access token created in Netlify user
+settings. GitHub Actions reads that secret together with the
+`NETLIFY_SITE_ID` repository variable for deploys.
+
+### Manual deploys
+
+Create a preview draft deploy:
+
+```bash
+npm run deploy:preview
+```
+
+Deploy the current build to production:
+
+```bash
+npm run deploy:prod
+```
+
+### CI/CD
+
+GitHub Actions runs the normal CI checks on pushes to `main` and on pull
+requests. When `NETLIFY_AUTH_TOKEN` and `NETLIFY_SITE_ID` are configured:
+
+- pull requests from this repository create or update a Netlify preview deploy
+  with alias `pr-<number>`
+- pushes to `main` deploy the built `dist/` output to Netlify production

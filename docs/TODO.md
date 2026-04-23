@@ -30,14 +30,14 @@ For every item:
    - [x] Update CI workflow to run unit tests step
 
 4. Netlify deployment via CLI
-   - [ ] Add `netlify-cli` as devDependency
-   - [ ] Create site (CLI or UI once) and record SITE_ID
-   - [ ] Add GitHub Secret: `NETLIFY_AUTH_TOKEN`
-   - [ ] Configure repository variable: `NETLIFY_SITE_ID`
-   - [ ] Configure CI to deploy preview builds on PRs
-   - [ ] Configure CI to deploy production on main
-   - [ ] Document local auth and manual deploy flow
-   - [ ] Do NOT connect repo in Netlify UI (CLI-driven only)
+   - [x] Add `netlify-cli` as devDependency
+   - [x] Create site (CLI or UI once) and record SITE_ID
+   - [x] Add GitHub Secret: `NETLIFY_AUTH_TOKEN`
+   - [x] Configure repository variable: `NETLIFY_SITE_ID`
+   - [x] Configure CI to deploy preview builds on PRs
+   - [x] Configure CI to deploy production on main
+   - [x] Document local auth and manual deploy flow
+   - [x] Do NOT connect repo in Netlify UI (CLI-driven only)
 
 5. App shell and routing (mocked)
    - [ ] Add app layout (header, content container)
