@@ -49,6 +49,7 @@ jobs:
 
           npx netlify deploy \
             --dir=dist \
+            --no-build \
             --alias "pr-${{ github.event.pull_request.number }}" \
             --message "PR #${{ github.event.pull_request.number }} @ ${GITHUB_SHA}"
 
@@ -65,5 +66,6 @@ jobs:
 
           npx netlify deploy \
             --dir=dist \
+            --no-build \
             --prod \
             --message "main @ ${GITHUB_SHA}"

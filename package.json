@@ -17,8 +17,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "vite preview",
-    "deploy:preview": "npm run build && netlify deploy --dir dist",
-    "deploy:prod": "npm run build && netlify deploy --dir dist --prod"
+    "deploy:preview": "npm run build && netlify deploy --dir dist --no-build",
+    "deploy:prod": "npm run build && netlify deploy --dir dist --no-build --prod"
   },
   "dependencies": {
     "react": "^19.2.0",
